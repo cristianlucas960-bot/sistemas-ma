@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistemas M.A. - Desarrollo de software a medida: fichaje biométrico, páginas web y sistemas de escritorio. Trato directo y seguridad de datos.">
+    <title>Sistemas M.A. | Desarrollo de Software y Soluciones a Medida</title>
+
+    <!-- Fuente moderna para el sitio y el logo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #060b19;
+            --bg-card: #0d162c;
+            --primary: #00d2ff;
+            --secondary: #3a7bd5;
+            --accent-purple: #8b5cf6;
+            --accent-emerald: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-glass: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Fondo tecnológico con brillos suaves */
+        .bg-glow {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(130px);
+            z-index: -1;
+            opacity: 0.25;
+            pointer-events: none;
+        }
+        .glow-1 { top: -100px; left: -100px; background: var(--primary); }
+        .glow-2 { bottom: 10%; right: -100px; background: var(--accent-purple); }
+
+        /* Barra de navegación */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            background: rgba(6, 11, 25, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-glass);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-nav {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            padding: 0.6rem 1.3rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 210, 255, 0.3);
+        }
+
+        /* Portada principal (Hero) */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 7rem 5% 4rem;
+        }
+
+        /* ===== LOGO HECHO 100% CON CSS ===== */
+        .hero-logo-container {
+            position: relative;
+            margin-bottom: 3rem;
+            animation: floatLogo 4s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            transition: transform 0.4s ease;
+        }
+
+        /* Resplandor detrás del logo */
+        .hero-logo-container::after {
+            content: '';
+            position: absolute;
+            inset: -40px;
+            background: radial-gradient(circle, rgba(0, 210, 255, 0.2), transparent 70%);
+            z-index: -1;
+            border-radius: 50%;
+            animation: pulseGlow 3s infinite alternate;
+        }
+
+        /* El hexágono geométrico */
+        .logo-icon {
+            position: relative;
+            width: 90px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Borde del hexágono */
+        .hexagon {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            border: 2px solid var(--primary);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.4), inset 0 0 15px rgba(0, 210, 255, 0.2);
+        }
+        
+        /* Líneas internas del hexágono */
+        .hexagon::before,
+        .hexagon::after {
+            content: '';
+            position: absolute;
+            background: var(--primary);
+            opacity: 0.5;
+        }
+        .hexagon::before {
+            width: 100%;
+            height: 2px;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+        }
+        .hexagon::after {
+            width: 2px;
+            height: 100%;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+        }
+
+        /* Las letras M.A. dentro del hexágono */
+        .logo-letters {
+            position: relative;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.6rem;
+            color: #fff;
+            letter-spacing: 1px;
+            text-shadow: 0 0 15px var(--primary), 0 0 30px var(--secondary);
+            z-index: 2;
+        }
+
+        /* El texto "Sistemas M.A." al lado */
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 2.2rem;
+            color: #fff;
+            letter-spacing: 1px;
+            text-shadow: 0 0 20px rgba(0, 210, 255, 0.6);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-text span {
+            color: var(--primary);
+            margin-left: 8px;
+        }
+
+        .hero-logo-container:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        @keyframes floatLogo {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-14px); }
+        }
+
+        @keyframes pulseGlow {
+            0% { opacity: 0.5; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+        /* ===== FIN DEL LOGO CSS ===== */
+
+        .badge-security {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 210, 255, 0.1);
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            color: var(--primary);
+            padding: 0.45rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 800;
+            max-width: 850px;
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, var(--primary), #60a5fa, var(--accent-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 680px;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            padding: 0.95rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 210, 255, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(0, 210, 255, 0.45);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-glass);
+            color: var(--text-main);
+            padding: 0.95rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+        }
+
+        /* Secciones generales */
+        section {
+            padding: 5.5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Tarjetas */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 2.2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: default;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            transition: height 0.3s ease;
+        }
+
+        .card-blue::before { background: linear-gradient(90deg, #00d2ff, #3a7bd5); }
+        .card-purple::before { background: linear-gradient(90deg, #8b5cf6, #ec4899); }
+        .card-emerald::before { background: linear-gradient(90deg, #10b981, #06b6d4); }
+
+        .card:hover {
+            transform: translateY(-12px) scale(1.02);
+            background: #111d3a;
+        }
+
+        .card-blue:hover {
+            border-color: rgba(0, 210, 255, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 210, 255, 0.15);
+        }
+        .card-purple:hover {
+            border-color: rgba(139, 92, 246, 0.5);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.15);
+        }
+        .card-emerald:hover {
+            border-color: rgba(16, 185, 129, 0.5);
+            box-shadow: 0 20px 40px rgba(16, 185, 129, 0.15);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover .card-icon {
+            transform: rotate(8deg) scale(1.1);
+        }
+
+        .card-blue .card-icon { background: rgba(0, 210, 255, 0.12); color: #00d2ff; }
+        .card-purple .card-icon { background: rgba(139, 92, 246, 0.12); color: #a78bfa; }
+        .card-emerald .card-icon { background: rgba(16, 185, 129, 0.12); color: #34d399; }
+
+        .card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .card ul {
+            list-style: none;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        .card ul li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .card ul li::before {
+            content: '✓';
+            color: var(--primary);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* Bloque de Confianza */
+        .trust-box {
+            background: linear-gradient(145deg, #0d162c, #091022);
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            border-radius: 24px;
+            padding: 3rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .trust-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .trust-item .trust-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            background: rgba(0, 210, 255, 0.1);
+            padding: 12px;
+            border-radius: 12px;
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .trust-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .trust-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Contacto */
+        .contact-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-glass);
+            background: #060b19;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 210, 255, 0.35);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2.5rem 5%;
+            border-top: 1px solid var(--border-glass);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Botón Flotante WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #25d366;
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float svg {
+            width: 32px;
+            height: 32px;
+            fill: #fff;
+        }
+
+        /* Animación al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .trust-box, .contact-container { padding: 1.8rem; }
+            .hero { padding-top: 6rem; }
+            .logo-text { font-size: 1.8rem; }
+            .logo-icon { width: 70px; height: 80px; }
+            .logo-letters { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+
+    <!-- NAVBAR -->
+    <header>
+        <a href="#inicio" class="nav-brand">
+            Sistemas M.A.
+        </a>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#soluciones">Soluciones</a></li>
+            <li><a href="#seguridad">Seguridad y Compromiso</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <a href="#contacto" class="btn-nav">Consultar ahora</a>
+    </header>
+
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+        
+        <!-- ===== LOGO HECHO CON CÓDIGO (SIN IMÁGENES) ===== -->
+        <div class="hero-logo-container">
+            <div class="logo-icon">
+                <div class="hexagon"></div>
+                <div class="logo-letters">M.A.</div>
+            </div>
+            <div class="logo-text">Sistemas <span>M.A.</span></div>
+        </div>
+        <!-- ============================================== -->
+
+        <div class="badge-security">🔒 Software Seguro &amp; Desarrollo a Medida</div>
+
+        <h1>Damos solución digital a los problemas diarios de tu trabajo</h1>
+
+        <p>
+            En Sistemas M.A. escuchamos lo que te complica en tu negocio o institución y creamos la herramienta
+            exacta para resolverlo: sistemas de fichaje por huella, páginas web para comercios y software de
+            escritorio personalizado.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#contacto" class="btn-primary">📩 Contanos qué necesitás</a>
+            <a href="#soluciones" class="btn-secondary">Ver lo que creamos</a>
+        </div>
+    </section>
+
+    <!-- SOLUCIONES -->
+    <section id="soluciones">
+        <div class="section-header reveal">
+            <h2>Nuestras Soluciones de Software</h2>
+            <p>Desarrollamos herramientas prácticas, rápidas y fáciles de usar para que ahorres tiempo y ordenes tu trabajo.</p>
+        </div>
+
+        <div class="cards-grid">
+            <!-- Tarjeta 1 -->
+            <div class="card card-blue reveal">
+                <div class="card-icon">🔐</div>
+                <h3>Fichaje y Control Biométrico</h3>
+                <p>Sistemas de asistencia con lector de huella digital diseñados para llevar un registro exacto y transparente del personal.</p>
+                <ul>
+                    <li>Registro rápido de entradas y salidas</li>
+                    <li>Ideal para empresas, talleres y municipios</li>
+                    <li>Control seguro sin planillas de papel</li>
+                </ul>
+            </div>
+
+            <!-- Tarjeta 2 -->
+            <div class="card card-purple reveal">
+                <div class="card-icon">🌐</div>
+                <h3>Páginas Web y Tiendas Online</h3>
+                <p>Sitios web modernos y catálogos adaptados a celulares y computadoras para que tu negocio venda y se muestre profesional.</p>
+                <ul>
+                    <li>Tiendas, peluquerías, estética y comercios</li>
+                    <li>Panel fácil para actualizar productos o precios</li>
+                    <li>Conexión directa a tu WhatsApp</li>
+                </ul>
+            </div>
+
+            <!-- Tarjeta 3 -->
+            <div class="card card-emerald reveal">
+                <div class="card-icon">💻</div>
+                <h3>Sistemas de Escritorio a Medida</h3>
+                <p>Si tenés un problema específico en tu rutina laboral, diseñamos el programa exacto para automatizar tus tareas.</p>
+                <ul>
+                    <li>Gestión de clientes, turnos y reparaciones</li>
+                    <li>Control de stock y movimientos diarios</li>
+                    <li>Funcionamiento estable y seguro en PC</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEGURIDAD Y COMPROMISO -->
+    <section id="seguridad">
+        <div class="section-header reveal">
+            <h2>¿Por qué elegir Sistemas M.A.?</h2>
+            <p>Un proyecto tecnológico nacido este año con un compromiso claro: cercanía, honestidad y código confiable.</p>
+        </div>
+
+        <div class="trust-box reveal">
+            <div class="trust-item">
+                <div class="trust-icon">🛡️</div>
+                <div>
+                    <h4>Seguridad y Respaldo</h4>
+                    <p>Protegemos la información de tu negocio con accesos controlados y bases de datos confiables.</p>
+                </div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">🤝</div>
+                <div>
+                    <h4>Trato Directo con el Creador</h4>
+                    <p>Hablás directamente con quien desarrolla tu sistema, sin intermediarios ni demoras innecesarias.</p>
+                </div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">🎯</div>
+                <div>
+                    <h4>100% Adaptado a Vos</h4>
+                    <p>No te vendemos algo genérico: armamos exactamente lo que te simplifica el trabajo todos los días.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+        <div class="section-header reveal">
+            <h2>Hablemos de tu proyecto</h2>
+            <p>Contame qué se te complica en tu trabajo y busquemos la mejor solución tecnológica.</p>
+        </div>
+
+        <div class="contact-container reveal">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="nombre">Tu nombre o empresa</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Pérez / Mi Comercio" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="servicio">¿Qué tipo de solución buscás?</label>
+                    <select id="servicio" name="servicio" required>
+                        <option value="">Seleccioná una opción</option>
+                        <option value="Fichaje y Control Biométrico">Fichaje y Control Biométrico</option>
+                        <option value="Página Web / Tienda Online">Página Web / Tienda Online</option>
+                        <option value="Sistema de Escritorio a Medida">Sistema de Escritorio a Medida</option>
+                        <option value="Otra consulta">Otra consulta</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensaje">Contame brevemente qué necesitás resolver</label>
+                    <textarea id="mensaje" name="mensaje" rows="4" placeholder="Describí tu necesidad..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Enviar consulta por WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© <span id="year"></span> Sistemas M.A. — Desarrollo de Software y Soluciones Digitales a Medida.</p>
+    </footer>
+
+    <!-- WHATSAPP FLOTANTE -->
+    <a href="https://wa.me/5490000000000?text=Hola%20Sistemas%20M.A.%2C%20quiero%20consultar%20por%20sus%20servicios"
+       class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <script>
+        // Año automático en el pie de página
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Animación al hacer scroll
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+            const elementVisible = 100;
+
+            reveals.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    el.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // Formulario -> WhatsApp
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const nombre = document.getElementById('nombre').value.trim();
+            const servicio = document.getElementById('servicio').value;
+            const mensaje = document.getElementById('mensaje').value.trim();
+
+            // REEMPLAZÁ ESTE NÚMERO POR TU WHATSAPP REAL (código de país + número, sin + ni espacios)
+            const telefono = "5493537657404";
+
+            const texto = `Hola Sistemas M.A., soy *${nombre}*.\n*Me interesa:* ${servicio}\n*Consulta:* ${mensaje}`;
+            const url = `https://wa.me/${telefono}?text=${encodeURIComponent(texto)}`;
+
+            window.open(url, '_blank');
+        });
+    </script>
+</body>
+</html>
